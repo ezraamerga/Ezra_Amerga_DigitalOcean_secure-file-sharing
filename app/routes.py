@@ -1,3 +1,20 @@
+"""API route handlers for the Secure File Sharing service.
+
+Endpoints (all prefixed with /api/v1):
+    GET    /health                                 — Liveness probe
+    POST   /files/upload                           — Upload a file (multipart form)
+    GET    /files/download/{file_id}               — Download via signed URL
+    POST   /files/{file_id}/sign                   — Generate a signed download URL
+    DELETE /files/{file_id}                        — Delete a file (owner only)
+    GET    /users/{user_id}/files                  — List a user's files (paginated)
+    GET    /users/{user_id}/files/{file_id}/audit  — View audit log (owner only)
+
+Route ordering note:
+    Static path segments (e.g. /files/upload, /files/download) are registered
+    BEFORE parameterised segments (e.g. /files/{file_id}) to avoid FastAPI
+    matching "upload" or "download" as a file_id.
+"""
+
 import logging
 import os
 import uuid

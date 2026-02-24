@@ -1,8 +1,24 @@
+"""End-to-end API tests for the Secure File Sharing service.
+
+26 tests covering every endpoint: happy paths, error cases, and edge cases.
+
+Test setup:
+    - Uses SQLite in-memory database (no external DB needed to run tests).
+    - StaticPool ensures all connections share the same in-memory database.
+    - Each test gets a fresh database (create_all / drop_all in autouse fixture).
+    - File storage uses a temporary directory (tmp_path) for complete isolation.
+    - Environment variables are set BEFORE importing app modules to override config.
+
+Run with:
+    pytest tests/ -v
+"""
+
 import os
 import tempfile
 import time
 
-# Configure test environment BEFORE importing app modules
+# Configure test environment BEFORE importing app modules so that
+# config.py picks up these values instead of the production defaults.
 os.environ["DATABASE_URL"] = "sqlite://"
 os.environ["SECRET_KEY"] = "test-secret-key"
 os.environ["STORAGE_DIR"] = tempfile.mkdtemp()
